@@ -574,7 +574,7 @@ export class Page {
    * :return: Scheme names with their official pages, then the documents to keep ready.
    */
   planMessage(view) {
-    const lines = [`My plan from ${this.desk.config.brand}: ${this.root.location.href.split("#")[0]}`, "", "Apply for:"];
+    const lines = [`My plan from ${this.desk.config.brand}: ${this.root.location.origin}${this.root.location.pathname}`, "", "Apply for:"];
     view.schemes.forEach((scheme, index) => lines.push(`${index + 1}. ${scheme.name}: ${scheme.officialPage}`));
     lines.push("", `Keep ready: ${view.documents.join(", ")}`);
     return lines.join("\n");
