@@ -217,6 +217,12 @@ button:disabled { opacity: .4; cursor: default; }
 button.quiet, .card-actions button { background: transparent; color: var(--brand); }
 button.quiet:not(:disabled):hover, .card-actions button:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
 .card-actions button.is-planned { background: var(--brand); color: #fff; }
+.plan-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+a.share { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 9px 18px; font-weight: 600; text-decoration: none; background: #128c4a; color: #fff; border: 1.5px solid #128c4a; transition: transform .2s var(--ease), box-shadow .25s; }
+a.share::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #9df2bf; box-shadow: 0 0 0 4px rgba(157, 242, 191, .25); }
+a.share:hover { box-shadow: 0 8px 22px -10px #128c4a; transform: translateY(-1px); }
+.decided { margin: 0 0 10px; font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.decided::before { content: "⚖ "; color: var(--brand); }
 button.link-button { background: none; border: 0; color: var(--accent); padding: 0; text-decoration: underline; margin: 4px 0 8px; border-radius: 4px; }
 
 /* ---- Results. ---- */
@@ -317,7 +323,7 @@ footer { text-align: center; color: var(--muted); padding: 24px 20px 90px; font-
   [data-reveal] { opacity: 1; transform: none; }
 }
 @media print {
-  .stage, .personas, .check, .assistant, .open, footer, #print-plan, .dock, .page-progress { display: none; }
+  .stage, .personas, .check, .assistant, .open, footer, .plan-actions, .dock, .page-progress { display: none; }
   .panel { border: 0; box-shadow: none; }
 }
 

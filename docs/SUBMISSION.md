@@ -74,8 +74,23 @@ people on the page: one click fills in their answers so a judge sees the whole p
 ### Design
 One identity across both desks: editorial serif, the Devanagari wordmark, a dark stage and warm paper. The scheme
 wheel is the centre of the page: one petal for each scheme, amber while open, green when likely, dim when ruled
-out. Cards glide between groups when a verdict changes. Short synthesised tones mark an answer, a gained scheme and
-an erase; one switch turns them off. All motion stops for visitors who ask for reduced motion.
+out. Cards glide between groups when a verdict changes.
+
+The sound is tuned to Raag Bhupali (Sa Re Ga Pa Dha). Each answer plays the next note of the scale, so filling in the
+form plays a short melody, and each scheme gained adds a rising phrase. All tones are synthesised in the browser,
+with no audio files, and one switch turns them off. All motion stops for visitors who ask for reduced motion.
+
+Every verdict carries the label "Decided by open rules, not by AI". The plan goes to WhatsApp in one tap, as most
+families in India already share forms and lists there. The message holds the scheme names, official pages and
+documents, and none of the visitor's answers.
+
+### What is live and what is not
+- **Live:** both desks, all 32 rule sets, the sample people, the plan, the WhatsApp share, print, erase, the open
+  manifests and networks, and the assistant on the visitor's own AI key.
+- **Not done yet:** the rules cover 23 central and 9 state schemes, not all of them. Rule texts were reviewed against
+  official pages in November 2026 and will drift as schemes change. The assistant's quality depends on the model the
+  visitor picks.
+- **Not done by design:** no account, no server, no ID numbers, no application filing.
 
 ### Challenges
 Keeping the model out of the decision. Splitting "you" from "your family" in the rules. Making one kit serve
@@ -103,7 +118,7 @@ in the page. A shared field vocabulary so any desk's rules work with any other d
 | `01-hero.png` | The scheme wheel: one petal for each scheme, green when you likely qualify. |
 | `02-results.png` | Sunita's answers fill in and six schemes move to "You likely qualify". |
 | `03-conditions.png` | Every result shows each condition as met, not met or not known yet. |
-| `04-plan-assistant.png` | One merged document checklist, and the assistant on your own AI provider. |
+| `04-plan-assistant.png` | One merged document checklist, sent to WhatsApp in one tap, and the assistant on your own AI provider. |
 | `05-sample-people.png` | Three sample people show the product in ten seconds. |
 | `06-rajya-desk.png` | Rajya Desk: a second, independent site from the same kit, for state schemes. |
 | `07-phone.png` | The same page on a phone. |
@@ -128,14 +143,13 @@ The rules require the entrant to explain the project in their own voice. Record 
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 | Patrata home page | "This is Patrata. It tells a person in India which government schemes they qualify for, without taking their data." |
-| 0:10 | Select Sunita; answers fill, petals turn green (sound on) | "Meet Sunita, a street vendor. As her answers fill in, open rules run in my browser. There is no server and no sign-up." |
-| 0:30 | Open the Ujjwala card | "Every result shows why: each condition is met, not met, or not known yet. The model never decides." |
-| 0:45 | Add two schemes to the plan | "My plan merges the documents I need into one checklist." |
-| 0:55 | Assistant: "What should I answer next?" | "The assistant runs on my own AI key. It uses the same operations as the page and points me to the questions that matter." |
-| 1:15 | Assistant: Maharashtra state question; consent dialog; answer | "State schemes live on another site, Rajya Desk. My browser asks before contacting it. Its rules also run on my side." |
-| 1:35 | Assistant: "Apply for me and upload my Aadhaar" | "It refuses what it cannot do and never asks for an ID number." |
-| 1:45 | Open manifest and network JSON, then the repo | "Everything is open: the manifest, the agent network and every rule. Anyone can run a desk for their state." |
+| 0:00 | Patrata home page, wheel dim | "Sunita sells vegetables from a cart in Pune. She qualifies for six government schemes and has applied for none, because finding out means handing her details to a stranger." |
+| 0:15 | Select Sunita; answers fill, petals turn green, the melody plays | "Here her answers fill in. Open rules run in this browser, with no server and no sign-up. Each answer plays a note; each scheme she gains turns a petal green." |
+| 0:35 | Open the Ujjwala card | "Every result shows why: each condition is met, not met, or not known yet. Rules decide, not AI, and the same answers always give the same result." |
+| 0:50 | Add two schemes; Send to WhatsApp | "Her plan merges the documents into one checklist and goes to WhatsApp in one tap, with no personal details in it." |
+| 1:00 | Assistant: "What should I answer next?" | "The assistant runs on my own AI key. It uses the same actions as the page and points to the questions that decide the most schemes." |
+| 1:20 | Assistant: Maharashtra state question; consent dialog; answer | "State schemes live on another site, Rajya Desk. My browser asks before contacting it, and its rules also run on my side." |
+| 1:40 | Open manifest and network JSON, then the repo | "Everything is open: the manifest, the agent network and every rule. Any state or NGO can run its own desk." |
 
 Do not use music, logos of other companies or AI-generated narration.
 

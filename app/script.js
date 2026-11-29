@@ -506,6 +506,10 @@ export class Page {
     summary.append(name, tag, benefit, meter);
     card.append(summary);
 
+    const decided = this.root.createElement("p");
+    decided.className = "decided";
+    decided.textContent = "Decided by open rules, not by AI. The same answers always give the same result.";
+    card.append(decided);
     const why = this.root.createElement("ul");
     why.className = "criteria";
     for (const item of result.criteria) {
@@ -564,6 +568,19 @@ export class Page {
   }
 
   /**
+   * Write the plan as a message to send to oneself or a helper. It holds no answers.
+   *
+   * :param view: The plan view from the desk.
+   * :return: Scheme names with their official pages, then the documents to keep ready.
+   */
+  planMessage(view) {
+    const lines = [`My plan from ${this.desk.config.brand}: ${this.root.location.origin}${this.root.location.pathname}`, "", "Apply for:"];
+    view.schemes.forEach((scheme, index) => lines.push(`${index + 1}. ${scheme.name}: ${scheme.officialPage}`));
+    lines.push("", `Keep ready: ${view.documents.join(", ")}`);
+    return lines.join("\n");
+  }
+
+  /**
    * Redraw the plan with its merged document checklist.
    */
   renderPlan() {
@@ -586,6 +603,7 @@ export class Page {
       item.append(name, how, link);
       schemes.append(item);
     }
+    this.find("#share-plan").href = `https://wa.me/?text=${encodeURIComponent(this.planMessage(view))}`;
     const documents = this.find("#plan-documents");
     documents.replaceChildren();
     for (const document of view.documents) {

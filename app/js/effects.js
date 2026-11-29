@@ -7,6 +7,8 @@
  */
 export class Effects {
   static NS = "http://www.w3.org/2000/svg";
+  // Raag Bhupali on C (Sa Re Ga Pa Dha): every sequence of these five notes sounds consonant.
+  static BHUPALI = [261.63, 293.66, 329.63, 392, 440];
 
   /**
    * :param root: The document.
@@ -22,6 +24,8 @@ export class Effects {
     this.muted = storage ? storage.getItem(key) === "off" : false;
     this.still = Boolean(this.view.matchMedia && this.view.matchMedia("(prefers-reduced-motion: reduce)").matches);
     this.petals = new Map();
+    // Each answer plays the next note of the scale, so filling the form plays a melody.
+    this.step = 0;
   }
 
   // ---- Sound. Short synthesised tones; no audio files. ----
@@ -83,17 +87,19 @@ export class Effects {
 
   /** An answer was recorded. */
   tick() {
-    this.tone(1320, 0, 0.07, 0.05, "triangle");
-    this.tone(1980, 0.012, 0.05, 0.02);
+    const note = Effects.BHUPALI[this.step % Effects.BHUPALI.length];
+    this.step += 1;
+    this.tone(note * 2, 0, 0.12, 0.05, "triangle");
+    this.tone(note * 4, 0.012, 0.06, 0.012);
   }
 
   /**
-   * Schemes became likely: a rising figure, one note per scheme, up to four.
+   * Schemes became likely: a rising phrase, one note per scheme, up to five.
    *
    * :param count: How many schemes were gained.
    */
   chime(count) {
-    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const notes = Effects.BHUPALI.map((note) => note * 2);
     const total = Math.max(2, Math.min(notes.length, count + 1));
     for (let index = 0; index < total; index += 1) {
       this.tone(notes[index], index * 0.09, 0.9, 0.07);
@@ -103,14 +109,14 @@ export class Effects {
 
   /** A scheme was ruled out or lost. */
   drop() {
-    this.tone(330, 0, 0.22, 0.04, "triangle");
-    this.tone(247, 0.08, 0.3, 0.035, "triangle");
+    this.tone(440, 0, 0.22, 0.04, "triangle");
+    this.tone(329.63, 0.08, 0.3, 0.035, "triangle");
   }
 
   /** Something joined the plan or was ticked. */
   pop() {
-    this.tone(740, 0, 0.12, 0.05);
-    this.tone(1110, 0.06, 0.2, 0.04);
+    this.tone(783.99, 0, 0.12, 0.05);
+    this.tone(1046.5, 0.06, 0.2, 0.04);
   }
 
   /** Something was refused. */
@@ -120,8 +126,9 @@ export class Effects {
 
   /** Everything was erased. */
   sweep() {
-    for (let index = 0; index < 6; index += 1) {
-      this.tone(880 - index * 110, index * 0.05, 0.18, 0.035, "triangle");
+    const notes = [...Effects.BHUPALI].reverse();
+    for (let index = 0; index < notes.length; index += 1) {
+      this.tone(notes[index] * 2, index * 0.06, 0.18, 0.035, "triangle");
     }
   }
 
